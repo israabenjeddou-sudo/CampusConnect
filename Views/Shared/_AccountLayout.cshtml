@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · GymConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/coach.css" asp-append-version="true" />
+</head>
+<body class="account-page">
+    <a class="brand account-brand" asp-controller="Home" asp-action="Index" aria-label="GymConnect, accueil"><span class="brand-mark">G<span>.</span></span><span class="brand-name">Gym<span>Connect</span></span></a>
+    <main class="account-card">
+        @if (TempData["Success"] is string success) { <div class="alert-success" role="status">@success</div> }
+        @RenderBody()
+    </main>
+    <div class="account-footer">© @DateTime.Today.Year GymConnect · Votre énergie, votre communauté.</div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

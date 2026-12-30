@@ -1,0 +1,16 @@
+﻿@model IReadOnlyList<SportsSession>
+@{
+    ViewData["Title"] = "Mes séances";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SÉANCES À ANIMER</div><h1>Mes séances</h1><p>Consultez les horaires, salles et membres inscrits.</p></div></div>
+@if (Model.Count == 0) { <section class="panel"><p class="empty-state">Aucune séance n'est encore associée à votre compte.</p></section> }
+<section class="session-grid">
+@foreach (var session in Model)
+{
+    var participants = session.Reservations.Where(item => item.Status != ReservationStatus.Cancelled).ToList();
+    <article class="session-card"><div class="session-card-top"><span class="category-label">@session.Category</span><span class="status-pill status-confirmed">@participants.Count / @session.Capacity inscrits</span></div><h3>@session.Title</h3><p>@session.Description</p><div class="session-meta"><span>▦ @session.StartsAtUtc.ToLocalTime().ToString("dddd d MMMM")</span><span>◷ @session.StartsAtUtc.ToLocalTime().ToString("HH:mm") · @session.DurationMinutes min</span><span>⌖ @session.Room</span></div>
+        <div class="participant-list"><strong>Participants</strong>@if (participants.Count == 0) { <small>Aucun membre inscrit.</small> } @foreach (var reservation in participants) { <span>@reservation.Member.FirstName @reservation.Member.LastName <small>@reservation.Status</small></span> }</div>
+        <a class="card-action" asp-action="Attendance" asp-route-sessionId="@session.Id">Enregistrer les présences <span>→</span></a>
+    </article>
+}
+</section>

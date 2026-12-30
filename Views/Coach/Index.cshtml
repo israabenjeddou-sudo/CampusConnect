@@ -1,0 +1,31 @@
+﻿@model CoachDashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> VOTRE ESPACE, VOTRE ÉNERGIE</div><h1>Bonjour, @User.Identity?.Name?.Split('@')[0] <span class="wave">✳</span></h1><p>Votre planning et vos membres, réunis au même endroit.</p></div><a class="button button-dark" asp-action="Planning"><span>▦</span> Voir mon planning</a></div>
+<section class="hero-banner"><div class="hero-copy"><span class="hero-kicker">@DateTime.Today.ToString("dddd", culture).ToUpper(culture) · UNE BELLE JOURNÉE POUR PROGRESSER</span><h2>Chaque séance<br />fait la différence.</h2><p>Votre énergie inspire toute l'équipe. Voici votre activité en un coup d'œil.</p><a class="button button-lime" asp-action="Sessions">Découvrir mes séances <span>↗</span></a></div><div class="hero-side-note"><span class="pulse-dot"></span> ESPACE COACH</div><div class="hero-bottom"><span>RESTEZ RÉGULIER. LES RÉSULTATS SUIVRONT.</span><span>GYMCONNECT</span></div></section>
+<section class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span>Séances à venir</span><span class="stat-icon">◷</span></div><div class="stat-value">@Model.UpcomingSessions</div><div class="stat-change">Séances planifiées</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Membres suivis</span><span class="stat-icon">♧</span></div><div class="stat-value">@Model.Members</div><div class="stat-change">Inscrits à vos séances</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Présences aujourd'hui</span><span class="stat-icon">✓</span></div><div class="stat-value">@Model.PresentToday</div><div class="stat-change">Pointages enregistrés</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Notifications non lues</span><span class="stat-icon">♧</span></div><div class="stat-value">@Model.Notifications.Count(item => item.ReadAtUtc is null)</div><div class="stat-change"><a asp-action="Notifications">Consulter les alertes →</a></div></article>
+</section>
+<div class="dashboard-grid">
+    <section class="panel"><div class="panel-heading"><div><h2>Prochaines séances</h2><p>Vos cours programmés</p></div><a class="text-link" asp-action="Planning">Tout le planning →</a></div>
+        @if (Model.Sessions.Count == 0) { <p class="empty-state">Aucune séance à venir n'est encore planifiée.</p> }
+        <div class="timeline">
+        @foreach (var session in Model.Sessions)
+        {
+            <article class="timeline-item"><time>@session.StartsAtUtc.ToLocalTime().ToString("HH:mm")</time><span class="timeline-marker"></span><div class="timeline-card"><div><span class="category-label">@session.Category</span><h3>@session.Title</h3><p>@session.Room <span>·</span> @session.Reservations.Count(item => item.Status != ReservationStatus.Cancelled) / @session.Capacity places</p></div><span class="booking-count">@session.StartsAtUtc.ToLocalTime().ToString("ddd d MMM", culture)</span></div></article>
+        }
+        </div>
+    </section>
+    <section class="panel activity-panel"><div class="panel-heading"><div><h2>Dernières notifications</h2><p>Réservations et changements de planning</p></div><a class="round-arrow" asp-action="Notifications" aria-label="Toutes les notifications">↗</a></div>
+        @if (Model.Notifications.Count == 0) { <p class="empty-state">Vous n'avez pas de nouvelle notification.</p> }
+        @foreach (var notification in Model.Notifications)
+        {
+            <article class="activity-item"><span class="activity-dot @(notification.ReadAtUtc is null ? "" : "muted")"></span><div><strong>@notification.Title</strong><p>@notification.Message</p><time>@notification.CreatedAtUtc.ToLocalTime().ToString("dd/MM HH:mm")</time></div></article>
+        }
+    </section>
+</div>

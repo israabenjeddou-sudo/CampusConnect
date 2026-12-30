@@ -1,0 +1,52 @@
+﻿@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+<div class="page-heading">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span> VUE D'ENSEMBLE · ADMINISTRATION</div><h1>Bonjour, @User.Identity?.Name?.Split('@')[0] <span class="wave">✳</span></h1><p>Pilotez votre salle et suivez les indicateurs importants.</p></div>
+    <a class="button button-dark" asp-action="Sessions"><span>＋</span> Planifier une séance</a>
+</div>
+<section class="stats-grid" aria-label="Statistiques d'administration">
+    <article class="stat-card"><div class="stat-top"><span>Membres actifs</span><span class="stat-icon">♧</span></div><div class="stat-value">@Model.Members</div><div class="stat-change">Comptes membres actifs</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Coachs actifs</span><span class="stat-icon">◎</span></div><div class="stat-value">@Model.Coaches</div><div class="stat-change">Équipe d'encadrement</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Séances à venir</span><span class="stat-icon">▦</span></div><div class="stat-value">@Model.UpcomingSessions</div><div class="stat-change">Planning publié</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Réservations actives</span><span class="stat-icon">✓</span></div><div class="stat-value">@Model.ActiveReservations</div><div class="stat-change">Places confirmées</div></article>
+</section>
+<div class="dashboard-grid">
+    <section class="panel">
+        <div class="panel-heading"><div><h2>Recettes ce mois-ci</h2><p>Total des paiements enregistrés · TND</p></div><a class="text-link" asp-action="Payments">Historique complet →</a></div>
+        <div class="report-total">@Model.RevenueThisMonth.ToString("N2") <small>TND</small></div>
+        <div class="quick-actions">
+            <a class="quick-action" asp-action="Members"><span>♧</span><strong>Gérer les membres</strong><small>Créer, modifier, désactiver</small></a>
+            <a class="quick-action" asp-action="Coaches"><span>◎</span><strong>Gérer les coachs</strong><small>Comptes et spécialités</small></a>
+            <a class="quick-action" asp-action="Plans"><span>◇</span><strong>Abonnements</strong><small>Tarifs et durées</small></a>
+            <a class="quick-action" asp-action="Reports"><span>↗</span><strong>Rapports</strong><small>Évolution et activité</small></a>
+        </div>
+    </section>
+    <section class="panel">
+        <div class="panel-heading"><div><h2>Derniers paiements</h2><p>Les dernières opérations enregistrées</p></div><a class="round-arrow" asp-action="Payments" aria-label="Voir les paiements">↗</a></div>
+        @if (Model.RecentPayments.Count == 0) { <p class="empty-state">Aucun paiement enregistré pour le moment.</p> }
+        else
+        {
+            <div class="compact-list">
+                @foreach (var payment in Model.RecentPayments)
+                {
+                    <div class="compact-row"><span class="avatar member-avatar">@payment.Member.FirstName[..1]@payment.Member.LastName[..1]</span><div><strong>@payment.Member.FirstName @payment.Member.LastName</strong><small>@payment.PaidAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm") · @payment.Method</small></div><b>@payment.Amount.ToString("N2") TND</b></div>
+                }
+            </div>
+        }
+    </section>
+</div>
+<section class="panel admin-notice-panel">
+    <div class="panel-heading"><div><h2>Notifications administratives</h2><p>Nouvelles inscriptions et demandes d'abonnement.</p></div><a class="text-link" asp-action="Notifications">Tout afficher →</a></div>
+    @if (Model.RecentNotifications.Count == 0) { <p class="empty-state">Aucune notification récente.</p> }
+    else
+    {
+        <div class="compact-list">
+            @foreach (var notification in Model.RecentNotifications)
+            {
+                <div class="compact-row"><span class="notification-symbol">♧</span><div><strong>@notification.Title</strong><small>@notification.Message</small></div><time>@notification.CreatedAtUtc.ToLocalTime().ToString("dd/MM HH:mm")</time></div>
+            }
+        </div>
+    }
+</section>

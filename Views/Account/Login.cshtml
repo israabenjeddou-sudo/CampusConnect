@@ -1,0 +1,22 @@
+﻿@model LoginViewModel
+@{
+    Layout = "_AccountLayout";
+    ViewData["Title"] = "Connexion";
+}
+<div class="eyebrow"><span class="eyebrow-line"></span> BON RETOUR PARMI NOUS</div>
+<h1 class="account-title">Connectez-vous.</h1>
+<p class="account-subtitle">Accédez à votre espace GymConnect.</p>
+<form asp-action="Login" method="post" class="stack-form">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+    <input asp-for="ReturnUrl" type="hidden" />
+    <label asp-for="Email">Adresse e-mail</label>
+    <input asp-for="Email" class="text-input" autocomplete="username" placeholder="vous@exemple.com" />
+    <span asp-validation-for="Email" class="field-error"></span>
+    <label asp-for="Password">Mot de passe</label>
+    <input asp-for="Password" class="text-input" autocomplete="current-password" placeholder="Votre mot de passe" />
+    <span asp-validation-for="Password" class="field-error"></span>
+    <label class="check-line"><input asp-for="RememberMe" /> Rester connecté sur cet appareil</label>
+    <button class="button button-dark account-submit" type="submit">Se connecter <span>→</span></button>
+</form>
+<p class="account-switch">Pas encore de compte ? <a asp-action="Register">Créer un compte membre</a></p>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

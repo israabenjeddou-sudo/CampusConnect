@@ -1,0 +1,33 @@
+﻿@model PlanFormViewModel
+@{
+    ViewData["Title"] = "Abonnements";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> OFFRES ET TARIFS</div><h1>Abonnements</h1><p>Configurez les forfaits proposés aux membres. Les tarifs sont en TND.</p></div></div>
+<div class="dashboard-grid">
+    <section class="panel">
+        <div class="panel-heading panel-heading-spaced"><div><h2>@(Model.Id is null ? "Créer un forfait" : "Modifier le forfait")</h2><p>Les changements de prix n'altèrent pas les paiements passés.</p></div></div>
+        <form asp-action="SavePlan" method="post" class="profile-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary full-field"></div><input asp-for="Id" type="hidden" />
+            <label><span>NOM DU FORFAIT</span><input asp-for="Name" class="text-input" placeholder="Basic, Premium, VIP..." /><span asp-validation-for="Name" class="field-error"></span></label>
+            <label><span>PRIX (TND)</span><input asp-for="MonthlyPrice" class="text-input" type="number" step="0.01" min="0.01" /><span asp-validation-for="MonthlyPrice" class="field-error"></span></label>
+            <label><span>DURÉE (JOURS)</span><input asp-for="DurationDays" class="text-input" type="number" min="1" /><span asp-validation-for="DurationDays" class="field-error"></span></label>
+            <label class="check-line"><input asp-for="IsActive" /> Forfait disponible à l'inscription</label>
+            <label class="full-field"><span>DESCRIPTION ET AVANTAGES</span><textarea asp-for="Description" class="text-input" rows="3"></textarea></label>
+            <div class="form-actions full-field"><a class="small-action" asp-action="Plans">Réinitialiser</a><button class="button button-dark" type="submit">Enregistrer le forfait <span>✓</span></button></div>
+        </form>
+    </section>
+    <section class="panel">
+        <div class="panel-heading panel-heading-spaced"><div><h2>Forfaits disponibles</h2><p>@Model.Plans.Count offre(s) configurée(s)</p></div></div>
+        <div class="plan-list">
+            @foreach (var plan in Model.Plans)
+            {
+                <article class="plan-row">
+                    <div class="plan-row-heading"><div><strong>@plan.Name</strong><span class="plan-pill">@(plan.IsActive ? "Actif" : "Désactivé")</span></div><b>@plan.MonthlyPrice.ToString("N2") <small>TND</small></b></div>
+                    <p>@plan.Description</p>
+                    <div class="plan-row-footer"><span>@plan.DurationDays jours</span><div><a class="small-action" asp-action="Plans" asp-route-id="@plan.Id">Modifier</a><form asp-action="TogglePlan" asp-route-id="@plan.Id" method="post"><button class="small-action danger-action" type="submit">@(plan.IsActive ? "Désactiver" : "Activer")</button></form></div></div>
+                </article>
+            }
+        </div>
+    </section>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

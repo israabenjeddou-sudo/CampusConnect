@@ -1,0 +1,17 @@
+﻿@model UserFormViewModel
+@{
+    ViewData["Title"] = Model.Id is null ? "Ajouter un membre" : "Modifier un membre";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADMINISTRATION · MEMBRES</div><h1>@ViewData["Title"]</h1><p>Les mots de passe doivent contenir 10 caractères, une majuscule, une minuscule, un chiffre et un symbole.</p></div><a class="button button-outline" asp-action="Members">← Retour</a></div>
+<section class="panel form-panel">
+    <form asp-action="@(Model.Id is null ? "CreateMember" : "EditMember")" asp-route-id="@Model.Id" method="post" class="profile-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary full-field"></div><input asp-for="Id" type="hidden" />
+        <label><span>PRÉNOM</span><input asp-for="FirstName" class="text-input" /><span asp-validation-for="FirstName" class="field-error"></span></label>
+        <label><span>NOM</span><input asp-for="LastName" class="text-input" /><span asp-validation-for="LastName" class="field-error"></span></label>
+        <label><span>ADRESSE E-MAIL</span><input asp-for="Email" class="text-input" type="email" /><span asp-validation-for="Email" class="field-error"></span></label>
+        <label><span>TÉLÉPHONE</span><input asp-for="PhoneNumber" class="text-input" /><span asp-validation-for="PhoneNumber" class="field-error"></span></label>
+        <label class="full-field"><span>@(Model.Id is null ? "MOT DE PASSE PROVISOIRE" : "NOUVEAU MOT DE PASSE (FACULTATIF)")</span><input asp-for="Password" class="text-input" autocomplete="new-password" placeholder="Exemple : Campus2026!" /><span asp-validation-for="Password" class="field-error"></span></label>
+        <div class="form-actions full-field"><span class="form-note">Le membre peut ensuite modifier son profil.</span><button class="button button-dark" type="submit">@(Model.Id is null ? "Créer le membre" : "Enregistrer") <span>✓</span></button></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

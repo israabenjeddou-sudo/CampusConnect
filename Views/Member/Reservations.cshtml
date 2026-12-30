@@ -1,0 +1,11 @@
+﻿@model IReadOnlyList<Reservation>
+@{
+    ViewData["Title"] = "Mes réservations";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> VOTRE PLANNING SPORTIF</div><h1>Mes réservations</h1><p>Consultez votre historique de séances et annulez une place à venir.</p></div><a class="button button-dark" asp-action="Sessions"><span>＋</span> Réserver une séance</a></div>
+<section class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>SÉANCE</th><th>COACH</th><th>DATE</th><th>SALLE</th><th>STATUT</th><th></th></tr></thead><tbody>
+@foreach (var reservation in Model)
+{
+    <tr><td><strong>@reservation.Session.Title</strong><small class="contact-phone">@reservation.Session.Category · @reservation.Session.DurationMinutes min</small></td><td>@reservation.Session.Coach.FirstName @reservation.Session.Coach.LastName</td><td>@reservation.Session.StartsAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@reservation.Session.Room</td><td><span class="status-pill @(reservation.Status == ReservationStatus.Reserved ? "status-confirmed" : "")">@reservation.Status</span></td><td>@if (reservation.Status == ReservationStatus.Reserved && reservation.Session.StartsAtUtc > DateTime.UtcNow) { <form asp-action="CancelReservation" method="post"><input type="hidden" name="id" value="@reservation.Id" /><button class="small-action danger-action" type="submit">Annuler</button></form> }</td></tr>
+}
+</tbody></table>@if (Model.Count == 0) { <p class="empty-state">Aucune réservation enregistrée.</p> }</div></section>

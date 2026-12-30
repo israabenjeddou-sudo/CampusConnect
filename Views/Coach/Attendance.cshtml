@@ -1,0 +1,29 @@
+﻿@model AttendanceViewModel
+@{
+    ViewData["Title"] = "Présences";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SUIVI DES PARTICIPANTS</div><h1>Enregistrer les présences</h1><p>Les modifications sont limitées aux séances qui vous sont attribuées.</p></div></div>
+@if (Model.Sessions.Count == 0)
+{
+    <section class="panel"><p class="empty-state">Aucune séance ne permet actuellement d'enregistrer des présences.</p></section>
+}
+else
+{
+    <section class="panel attendance-main">
+        <div class="panel-heading panel-heading-spaced"><div><h2>@Model.SessionTitle</h2><p>@Model.StartsAt.ToLocalTime().ToString("dddd d MMMM yyyy · HH:mm", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))</p></div><span class="soft-badge">@Model.Entries.Count inscrit(s)</span></div>
+        <form asp-action="Attendance" method="post"><input asp-for="SessionId" type="hidden" />
+            <label class="field-label" asp-for="SessionId">SÉANCE</label><select class="form-select" asp-items="Model.Sessions" name="sessionId" id="attendance-session" onchange="window.location.href='?sessionId='+this.value"></select>
+            <div class="attendance-head"><span>MEMBRE INSCRIT</span><span>PRÉSENT</span></div>
+            @for (var index = 0; index < Model.Entries.Count; index++)
+            {
+                <div class="attendance-row">
+                    <input asp-for="Entries[index].ReservationId" type="hidden" />
+                    <span class="member-cell"><span class="avatar member-avatar">@Model.Entries[index].MemberName[..1]</span><span><strong>@Model.Entries[index].MemberName</strong><small>@Model.Entries[index].PlanName</small></span></span>
+                    <label class="presence-toggle"><input asp-for="Entries[index].Present" aria-label="Présence de @Model.Entries[index].MemberName" /><span class="toggle-ui"></span></label>
+                </div>
+            }
+            @if (Model.Entries.Count == 0) { <p class="empty-state">Aucun membre n'a réservé cette séance.</p> }
+            <div class="attendance-footer"><span>Les statuts précédents restent modifiables.</span><button class="button button-dark" type="submit">Enregistrer les présences <span>✓</span></button></div>
+        </form>
+    </section>
+}

@@ -1,0 +1,21 @@
+﻿@model IReadOnlyList<User>
+@{
+    ViewData["Title"] = "Membres";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> GESTION DES COMPTES</div><h1>Membres</h1><p>Comptes, coordonnées et statut des membres inscrits.</p></div><a class="button button-dark" asp-action="CreateMember"><span>＋</span> Ajouter un membre</a></div>
+<section class="panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>@Model.Count membres</h2><p>Désactiver un compte conserve l'historique des réservations et paiements.</p></div></div>
+    <div class="table-toolbar"><label class="search-box"><span>⌕</span><input type="search" data-table-search placeholder="Rechercher un membre..." /></label></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>MEMBRE</th><th>CONTACT</th><th>INSCRIPTION</th><th>STATUT</th><th>ACTIONS</th></tr></thead><tbody>
+    @foreach (var member in Model)
+    {
+        <tr data-search="@($"{member.FirstName} {member.LastName} {member.Email}".ToLowerInvariant())">
+            <td><div class="member-cell"><span class="avatar member-avatar">@member.FirstName[..1]@member.LastName[..1]</span><strong>@member.FirstName @member.LastName</strong></div></td>
+            <td><span class="contact-email">@member.Email</span><small class="contact-phone">@member.PhoneNumberDisplay</small></td>
+            <td class="muted-cell">@member.CreatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy")</td>
+            <td><span class="member-status"><i class="@(member.IsActive ? "" : "status-inactive")"></i>@(member.IsActive ? "Actif" : "Désactivé")</span></td>
+            <td class="action-cell"><a class="small-action" asp-action="EditMember" asp-route-id="@member.Id">Modifier</a><form asp-action="ToggleMember" asp-route-id="@member.Id" method="post"><button class="small-action danger-action" type="submit">@(member.IsActive ? "Désactiver" : "Réactiver")</button></form></td>
+        </tr>
+    }
+    </tbody></table><p class="empty-search" hidden>Aucun membre ne correspond à la recherche.</p></div>
+</section>

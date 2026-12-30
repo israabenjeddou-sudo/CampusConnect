@@ -1,0 +1,19 @@
+﻿@model UserFormViewModel
+@{
+    ViewData["Title"] = Model.Id is null ? "Ajouter un coach" : "Modifier un coach";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADMINISTRATION · COACHS</div><h1>@ViewData["Title"]</h1><p>Le coach pourra consulter uniquement ses séances, membres et notifications.</p></div><a class="button button-outline" asp-action="Coaches">← Retour</a></div>
+<section class="panel form-panel">
+    <form asp-action="@(Model.Id is null ? "CreateCoach" : "EditCoach")" asp-route-id="@Model.Id" method="post" class="profile-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary full-field"></div><input asp-for="Id" type="hidden" />
+        <label><span>PRÉNOM</span><input asp-for="FirstName" class="text-input" /><span asp-validation-for="FirstName" class="field-error"></span></label>
+        <label><span>NOM</span><input asp-for="LastName" class="text-input" /><span asp-validation-for="LastName" class="field-error"></span></label>
+        <label><span>ADRESSE E-MAIL</span><input asp-for="Email" class="text-input" type="email" /><span asp-validation-for="Email" class="field-error"></span></label>
+        <label><span>TÉLÉPHONE</span><input asp-for="PhoneNumber" class="text-input" /><span asp-validation-for="PhoneNumber" class="field-error"></span></label>
+        <label class="full-field"><span>SPÉCIALITÉS</span><input asp-for="CoachSpecialties" class="text-input" placeholder="Fitness, yoga, musculation..." /><span asp-validation-for="CoachSpecialties" class="field-error"></span></label>
+        <label class="full-field"><span>PRÉSENTATION</span><textarea asp-for="CoachBio" class="text-input" rows="3"></textarea><span asp-validation-for="CoachBio" class="field-error"></span></label>
+        <label class="full-field"><span>@(Model.Id is null ? "MOT DE PASSE PROVISOIRE" : "NOUVEAU MOT DE PASSE (FACULTATIF)")</span><input asp-for="Password" class="text-input" autocomplete="new-password" placeholder="Exemple : Campus2026!" /><span asp-validation-for="Password" class="field-error"></span></label>
+        <div class="form-actions full-field"><span class="form-note">10 caractères minimum, majuscule, minuscule, chiffre et symbole.</span><button class="button button-dark" type="submit">@(Model.Id is null ? "Créer le coach" : "Enregistrer") <span>✓</span></button></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

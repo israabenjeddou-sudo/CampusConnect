@@ -1,0 +1,31 @@
+﻿@model IReadOnlyList<Payment>
+@{
+    ViewData["Title"] = "Paiements";
+    var form = (PaymentFormViewModel)ViewBag.Form;
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SUIVI FINANCIER</div><h1>Paiements</h1><p>Enregistrez les règlements reçus et consultez leur historique.</p></div></div>
+<section class="panel payment-entry-panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>Enregistrer un paiement</h2><p>Cette application enregistre un règlement manuel; aucun débit de carte n'est effectué.</p></div></div>
+    <form asp-action="RecordPayment" method="post" class="profile-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary full-field"></div>
+        <label><span>MEMBRE</span><select asp-for="@form.MemberId" asp-items="@form.Members" class="text-input"><option value="">Choisir un membre</option></select></label>
+        <label><span>ABONNEMENT EN ATTENTE (FACULTATIF)</span><select asp-for="@form.SubscriptionId" asp-items="@form.PendingSubscriptions" class="text-input"><option value="">Paiement sans activation de forfait</option></select><small class="form-help">Le forfait sera activé uniquement si le membre correspond à l'abonnement.</small></label>
+        <label><span>MONTANT (TND)</span><input asp-for="@form.Amount" class="text-input" type="number" min="0.01" step="0.01" /><span asp-validation-for="@form.Amount" class="field-error"></span></label>
+        <label><span>MODE DE PAIEMENT</span><select asp-for="@form.Method" asp-items="Html.GetEnumSelectList<PaymentMethod>()" class="text-input"></select></label>
+        <label><span>RÉFÉRENCE (FACULTATIF)</span><input asp-for="@form.Reference" class="text-input" placeholder="Générée automatiquement si vide" /></label>
+        <label><span>NOTE</span><input asp-for="@form.Note" class="text-input" /></label>
+        <div class="form-actions full-field"><span class="form-note">Enregistrer un paiement active le forfait associé.</span><button class="button button-dark" type="submit">Enregistrer le paiement <span>✓</span></button></div>
+    </form>
+</section>
+<section class="panel admin-notice-panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>Historique des paiements</h2><p>@Model.Count opération(s) récente(s)</p></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>DATE</th><th>MEMBRE</th><th>FORFAIT</th><th>MONTANT</th><th>MODE</th><th>RÉFÉRENCE</th></tr></thead><tbody>
+    @foreach (var payment in Model)
+    {
+        <tr><td class="muted-cell">@payment.PaidAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td><strong>@payment.Member.FirstName @payment.Member.LastName</strong><small class="contact-phone">@payment.Member.Email</small></td><td>@(payment.Subscription?.Plan.Name ?? "Autre règlement")</td><td><strong>@payment.Amount.ToString("N2") TND</strong></td><td>@payment.Method</td><td>@payment.Reference</td></tr>
+    }
+    </tbody></table>
+    @if (Model.Count == 0) { <p class="empty-state">Aucun règlement enregistré.</p> }
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

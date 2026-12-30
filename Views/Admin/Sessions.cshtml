@@ -1,0 +1,30 @@
+﻿@model SessionFormViewModel
+@{
+    ViewData["Title"] = "Séances";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PLANNING DU CLUB</div><h1>Séances sportives</h1><p>Créez des séances, assignez un coach et gérez les annulations.</p></div></div>
+<section class="panel form-panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>@(Model.Id is null ? "Planifier une séance" : "Modifier une séance")</h2><p>Les membres actifs avec un abonnement valide pourront réserver.</p></div></div>
+    <form asp-action="SaveSession" method="post" class="profile-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary full-field"></div><input asp-for="Id" type="hidden" />
+        <label><span>NOM DE LA SÉANCE</span><input asp-for="Title" class="text-input" /><span asp-validation-for="Title" class="field-error"></span></label>
+        <label><span>TYPE / SPÉCIALITÉ</span><input asp-for="Category" class="text-input" placeholder="Yoga, Fitness, Musculation..." /><span asp-validation-for="Category" class="field-error"></span></label>
+        <label><span>DATE ET HEURE</span><input asp-for="StartsAt" class="text-input" type="datetime-local" step="60" /><span asp-validation-for="StartsAt" class="field-error"></span></label>
+        <label><span>DURÉE (MINUTES)</span><input asp-for="DurationMinutes" class="text-input" type="number" min="15" max="360" /><span asp-validation-for="DurationMinutes" class="field-error"></span></label>
+        <label><span>SALLE</span><input asp-for="Room" class="text-input" /><span asp-validation-for="Room" class="field-error"></span></label>
+        <label><span>CAPACITÉ MAXIMALE</span><input asp-for="Capacity" class="text-input" type="number" min="1" max="200" /><span asp-validation-for="Capacity" class="field-error"></span></label>
+        <label><span>COACH RESPONSABLE</span><select asp-for="CoachId" asp-items="Model.Coaches" class="text-input"><option value="">Choisir un coach</option></select><span asp-validation-for="CoachId" class="field-error"></span></label>
+        <label class="full-field"><span>DESCRIPTION</span><textarea asp-for="Description" class="text-input" rows="2"></textarea></label>
+        <div class="form-actions full-field"><a class="small-action" asp-action="Sessions">Nouvelle séance</a><button class="button button-dark" type="submit">Enregistrer la séance <span>✓</span></button></div>
+    </form>
+</section>
+<section class="panel admin-notice-panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>Planning publié</h2><p>@Model.Sessions.Count séance(s)</p></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>SÉANCE</th><th>DATE ET HEURE</th><th>COACH</th><th>SALLE</th><th>INSCRITS</th><th>ÉTAT / ACTION</th></tr></thead><tbody>
+    @foreach (var session in Model.Sessions)
+    {
+        <tr><td><strong>@session.Title</strong><small class="contact-phone">@session.Category · @session.DurationMinutes min</small></td><td>@session.StartsAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@session.Coach.FirstName @session.Coach.LastName</td><td>@session.Room</td><td>@session.Reservations.Count(item => item.Status != ReservationStatus.Cancelled) / @session.Capacity</td><td class="action-cell">@if (session.IsCancelled) { <span class="status-pill">Annulée</span> } else { <a class="small-action" asp-action="EditSession" asp-route-id="@session.Id">Modifier</a><form asp-action="CancelSession" asp-route-id="@session.Id" method="post"><button class="small-action danger-action" type="submit">Annuler</button></form> }</td></tr>
+    }
+    </tbody></table></div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,15 @@
+﻿@model ProfileViewModel
+@{
+    ViewData["Title"] = "Mon profil";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> VOTRE COMPTE</div><h1>Mon profil</h1><p>Vos informations personnelles et de contact.</p></div></div>
+<section class="panel profile-main">
+    <div class="profile-identity"><div class="avatar profile-avatar">@Model.FirstName[..1]@Model.LastName[..1]</div><div><h3>@Model.FirstName @Model.LastName</h3><p>Membre GymConnect</p><small class="form-help">E-mail : @Model.Email (non modifiable ici)</small></div></div>
+    <form asp-action="Profile" method="post" class="profile-form"><div asp-validation-summary="ModelOnly" class="validation-summary full-field"></div><input asp-for="Email" type="hidden" />
+        <label><span>PRÉNOM</span><input asp-for="FirstName" class="text-input" /><span asp-validation-for="FirstName" class="field-error"></span></label>
+        <label><span>NOM</span><input asp-for="LastName" class="text-input" /><span asp-validation-for="LastName" class="field-error"></span></label>
+        <label class="full-field"><span>TÉLÉPHONE</span><input asp-for="PhoneNumber" class="text-input" /><span asp-validation-for="PhoneNumber" class="field-error"></span></label>
+        <div class="form-actions full-field"><span class="form-note">Votre e-mail de connexion est géré séparément.</span><button class="button button-dark" type="submit">Enregistrer le profil <span>✓</span></button></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,25 @@
+﻿@model MemberSessionsViewModel
+@{
+    ViewData["Title"] = "Séances disponibles";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> BOUGEZ À VOTRE RYTHME</div><h1>Séances disponibles</h1><p>Réservez ou annulez une place avant le début de la séance.</p></div></div>
+@if (!Model.HasActiveSubscription) { <div class="alert-error">Un abonnement actif est nécessaire pour réserver. <a asp-action="Subscriptions">Voir les formules →</a></div> }
+<section class="session-grid">
+@if (Model.Sessions.Count == 0) { <article class="panel"><p class="empty-state">Aucune séance à venir n'est publiée.</p></article> }
+@foreach (var session in Model.Sessions)
+{
+    var reserved = Model.ReservedSessionIds.Contains(session.Id);
+    var booked = session.Reservations.Count(item => item.Status != ReservationStatus.Cancelled);
+    <article class="session-card"><div class="session-card-top"><span class="category-label">@session.Category</span><span class="status-pill status-confirmed">@booked / @session.Capacity places</span></div><h3>@session.Title</h3><p>@session.Description</p><div class="session-meta"><span>▦ @session.StartsAtUtc.ToLocalTime().ToString("dddd d MMMM")</span><span>◷ @session.StartsAtUtc.ToLocalTime().ToString("HH:mm") · @session.DurationMinutes min</span><span>⌖ @session.Room</span><span>◎ Coach @session.Coach.FirstName @session.Coach.LastName</span></div>
+        @if (reserved)
+        {
+            var reservation = session.Reservations.First(item => item.MemberId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value && item.Status == ReservationStatus.Reserved);
+            <form asp-action="CancelReservation" method="post"><input type="hidden" name="id" value="@reservation.Id" /><button class="button button-outline" type="submit">Annuler ma réservation</button></form>
+        }
+        else if (Model.HasActiveSubscription)
+        {
+            <form asp-action="Reserve" method="post"><input type="hidden" name="sessionId" value="@session.Id" /><button class="button button-dark" type="submit" disabled="@(booked >= session.Capacity)">@(booked >= session.Capacity ? "Séance complète" : "Réserver ma place") <span>→</span></button></form>
+        }
+    </article>
+}
+</section>

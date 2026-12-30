@@ -1,0 +1,31 @@
+﻿@model RegisterViewModel
+@{
+    Layout = "_AccountLayout";
+    ViewData["Title"] = "Créer un compte";
+}
+<div class="eyebrow"><span class="eyebrow-line"></span> REJOIGNEZ LA COMMUNAUTÉ</div>
+<h1 class="account-title">Votre prochain objectif commence ici.</h1>
+<p class="account-subtitle">Créez un compte membre pour découvrir les séances et formules.</p>
+<form asp-action="Register" method="post" class="stack-form">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+    <div class="two-fields">
+        <div><label asp-for="FirstName">Prénom</label><input asp-for="FirstName" class="text-input" autocomplete="given-name" /><span asp-validation-for="FirstName" class="field-error"></span></div>
+        <div><label asp-for="LastName">Nom</label><input asp-for="LastName" class="text-input" autocomplete="family-name" /><span asp-validation-for="LastName" class="field-error"></span></div>
+    </div>
+    <label asp-for="Email">Adresse e-mail</label>
+    <input asp-for="Email" class="text-input" autocomplete="email" placeholder="vous@exemple.com" />
+    <span asp-validation-for="Email" class="field-error"></span>
+    <label asp-for="PhoneNumber">Téléphone (facultatif)</label>
+    <input asp-for="PhoneNumber" class="text-input" autocomplete="tel" placeholder="+216 ..." />
+    <span asp-validation-for="PhoneNumber" class="field-error"></span>
+    <label asp-for="Password">Mot de passe</label>
+    <input asp-for="Password" class="text-input" autocomplete="new-password" />
+    <span asp-validation-for="Password" class="field-error"></span>
+    <small class="form-help">10 caractères minimum, avec majuscule, minuscule, chiffre et symbole.</small>
+    <label asp-for="ConfirmPassword">Confirmer le mot de passe</label>
+    <input asp-for="ConfirmPassword" class="text-input" autocomplete="new-password" />
+    <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+    <button class="button button-dark account-submit" type="submit">Créer mon compte <span>→</span></button>
+</form>
+<p class="account-switch">Vous avez déjà un compte ? <a asp-action="Login">Se connecter</a></p>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

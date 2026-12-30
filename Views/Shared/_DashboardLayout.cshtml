@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101410" />
+    <title>@ViewData["Title"] · GymConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/coach.css" asp-append-version="true" />
+</head>
+<body class="coach-app @((User.IsInRole(Roles.Administrator) ? "role-admin" : User.IsInRole(Roles.Coach) ? "role-coach" : "role-member")) page-@ViewContext.RouteData.Values["controller"]?.ToString()?.ToLowerInvariant()-@ViewContext.RouteData.Values["action"]?.ToString()?.ToLowerInvariant()">
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+        string NavActive(string controller, string action) =>
+            currentController == controller && currentAction == action ? "active" : "";
+    }
+    <aside class="sidebar">
+        <a class="brand" asp-controller="Home" asp-action="Index" aria-label="GymConnect, accueil">
+            <span class="brand-mark">G<span>.</span></span><span class="brand-name">Gym<span>Connect</span></span>
+        </a>
+        <div class="workspace-label">
+            @if (User.IsInRole(Roles.Administrator))
+            {
+                <span>ESPACE ADMINISTRATEUR</span>
+            }
+            else if (User.IsInRole(Roles.Coach))
+            {
+                <span>ESPACE COACH</span>
+            }
+            else
+            {
+                <span>ESPACE MEMBRE</span>
+            }
+        </div>
+        <nav class="side-nav" aria-label="Navigation principale">
+            @if (User.IsInRole(Roles.Administrator))
+            {
+                <a class="side-link @NavActive("Admin", "Index")" asp-controller="Admin" asp-action="Index"><span class="nav-icon">⌂</span>Tableau de bord</a>
+                <a class="side-link @NavActive("Admin", "Members")" asp-controller="Admin" asp-action="Members"><span class="nav-icon">♧</span>Membres</a>
+                <a class="side-link @NavActive("Admin", "Coaches")" asp-controller="Admin" asp-action="Coaches"><span class="nav-icon">◎</span>Coachs</a>
+                <a class="side-link @NavActive("Admin", "AuditTrail")" asp-controller="Admin" asp-action="AuditTrail"><span class="nav-icon">◷</span>Traçabilité</a>
+                <a class="side-link @NavActive("Admin", "Plans")" asp-controller="Admin" asp-action="Plans"><span class="nav-icon">◇</span>Abonnements</a>
+                <a class="side-link @NavActive("Admin", "Payments")" asp-controller="Admin" asp-action="Payments"><span class="nav-icon">＄</span>Paiements</a>
+                <a class="side-link @NavActive("Admin", "Sessions")" asp-controller="Admin" asp-action="Sessions"><span class="nav-icon">▦</span>Séances</a>
+                <a class="side-link @NavActive("Admin", "Reservations")" asp-controller="Admin" asp-action="Reservations"><span class="nav-icon">✓</span>Réservations</a>
+                <a class="side-link @NavActive("Admin", "Reports")" asp-controller="Admin" asp-action="Reports"><span class="nav-icon">↗</span>Rapports</a>
+                <a class="side-link @NavActive("Admin", "Notifications")" asp-controller="Admin" asp-action="Notifications"><span class="nav-icon">♧</span>Notifications</a>
+            }
+            else if (User.IsInRole(Roles.Coach))
+            {
+                <a class="side-link @NavActive("Coach", "Index")" asp-controller="Coach" asp-action="Index"><span class="nav-icon">⌂</span>Tableau de bord</a>
+                <a class="side-link @NavActive("Coach", "Planning")" asp-controller="Coach" asp-action="Planning"><span class="nav-icon">▦</span>Mon planning</a>
+                <a class="side-link @NavActive("Coach", "Sessions")" asp-controller="Coach" asp-action="Sessions"><span class="nav-icon">◉</span>Mes séances</a>
+                <a class="side-link @NavActive("Coach", "Members")" asp-controller="Coach" asp-action="Members"><span class="nav-icon">♧</span>Mes membres</a>
+                <a class="side-link @NavActive("Coach", "Attendance")" asp-controller="Coach" asp-action="Attendance"><span class="nav-icon">✓</span>Présences</a>
+                <a class="side-link @NavActive("Coach", "Notifications")" asp-controller="Coach" asp-action="Notifications"><span class="nav-icon">♧</span>Notifications</a>
+                <a class="side-link @NavActive("Coach", "Profile")" asp-controller="Coach" asp-action="Profile"><span class="nav-icon">◎</span>Mon profil</a>
+            }
+            else
+            {
+                <a class="side-link @NavActive("Member", "Index")" asp-controller="Member" asp-action="Index"><span class="nav-icon">⌂</span>Tableau de bord</a>
+                <a class="side-link @NavActive("Member", "Profile")" asp-controller="Member" asp-action="Profile"><span class="nav-icon">◎</span>Mon profil</a>
+                <a class="side-link @NavActive("Member", "Subscriptions")" asp-controller="Member" asp-action="Subscriptions"><span class="nav-icon">◇</span>Mon abonnement</a>
+                <a class="side-link @NavActive("Member", "Sessions")" asp-controller="Member" asp-action="Sessions"><span class="nav-icon">◉</span>Séances disponibles</a>
+                <a class="side-link @NavActive("Member", "Reservations")" asp-controller="Member" asp-action="Reservations"><span class="nav-icon">✓</span>Mes réservations</a>
+                <a class="side-link @NavActive("Member", "Payments")" asp-controller="Member" asp-action="Payments"><span class="nav-icon">＄</span>Paiements</a>
+                <a class="side-link @NavActive("Member", "Notifications")" asp-controller="Member" asp-action="Notifications"><span class="nav-icon">♧</span>Notifications</a>
+            }
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-coach">
+                <div class="avatar avatar-coach">@((User.Identity?.Name ?? "CC").Substring(0, Math.Min(2, (User.Identity?.Name ?? "CC").Length)).ToUpperInvariant())</div>
+                <div class="sidebar-coach-info"><strong>@User.Identity?.Name</strong><span>@(User.IsInRole(Roles.Administrator) ? "Administrateur" : User.IsInRole(Roles.Coach) ? "Coach" : "Membre")</span></div>
+            </div>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button class="logout-link logout-button" type="submit">↗ <span>Déconnexion</span></button>
+            </form>
+        </div>
+    </aside>
+    <main class="main-shell">
+        <header class="topbar">
+            <div class="breadcrumb"><span>GymConnect</span><span class="crumb-separator">/</span><strong>@ViewData["Title"]</strong></div>
+            <div class="topbar-actions">
+                <span class="today-date">@DateTime.Today.ToString("dddd d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))</span>
+                <form asp-controller="Account" asp-action="Logout" method="post"><button class="top-logout" type="submit">Déconnexion <span>↗</span></button></form>
+            </div>
+        </header>
+        <section class="page-content">
+            @if (TempData["Success"] is string success)
+            {
+                <div class="alert-success" role="status">@success</div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="alert-error" role="alert">@error</div>
+            }
+            @RenderBody()
+        </section>
+        <footer class="app-footer"><span>© @DateTime.Today.Year GymConnect</span><span>Ensemble, plus actifs <b>✳</b></span></footer>
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/coach.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

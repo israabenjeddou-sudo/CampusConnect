@@ -1,0 +1,14 @@
+﻿@model IReadOnlyList<User>
+@{
+    ViewData["Title"] = "Coachs";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ÉQUIPE SPORTIVE</div><h1>Coachs</h1><p>Comptes coach, spécialités et disponibilité.</p></div><a class="button button-dark" asp-action="CreateCoach"><span>＋</span> Ajouter un coach</a></div>
+<section class="panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>@Model.Count coachs</h2><p>La désactivation bloque la connexion sans effacer l'historique.</p></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>COACH</th><th>CONTACT</th><th>SPÉCIALITÉS</th><th>STATUT</th><th>ACTIONS</th></tr></thead><tbody>
+    @foreach (var coach in Model)
+    {
+        <tr><td><div class="member-cell"><span class="avatar member-avatar">@coach.FirstName[..1]@coach.LastName[..1]</span><strong>@coach.FirstName @coach.LastName</strong></div></td><td><span class="contact-email">@coach.Email</span><small class="contact-phone">@coach.PhoneNumberDisplay</small></td><td>@(coach.CoachSpecialties ?? "À renseigner")</td><td><span class="member-status"><i class="@(coach.IsActive ? "" : "status-inactive")"></i>@(coach.IsActive ? "Actif" : "Désactivé")</span></td><td class="action-cell"><a class="small-action" asp-action="EditCoach" asp-route-id="@coach.Id">Modifier</a><form asp-action="ToggleCoach" asp-route-id="@coach.Id" method="post"><button class="small-action danger-action" type="submit">@(coach.IsActive ? "Désactiver" : "Réactiver")</button></form></td></tr>
+    }
+    </tbody></table></div>
+</section>

@@ -1,0 +1,72 @@
+﻿@model CoachPlanningViewModel
+@{
+    ViewData["Title"] = "Mon planning";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+    var periodTitle = Model.ViewMode switch
+    {
+        "day" => Model.PeriodStart.ToString("dddd d MMMM yyyy", culture),
+        "month" => Model.PeriodStart.ToString("MMMM yyyy", culture),
+        _ => $"Du {Model.PeriodStart.ToString("d MMM", culture)} au {Model.PeriodEnd.AddDays(-1).ToString("d MMM yyyy", culture)}"
+    };
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ORGANISEZ VOTRE SEMAINE</div><h1>Mon planning</h1><p>@periodTitle · @Model.Sessions.Count séance(s)</p></div><a class="button button-dark" asp-action="Attendance"><span>✓</span> Faire l'appel</a></div>
+<section class="panel calendar-panel">
+    <div class="calendar-toolbar panel-heading">
+        <div class="calendar-mode-tabs">
+            <a class="@(Model.ViewMode == "day" ? "selected" : "")" asp-action="Planning" asp-route-viewMode="day">Jour</a>
+            <a class="@(Model.ViewMode == "week" ? "selected" : "")" asp-action="Planning" asp-route-viewMode="week">Semaine</a>
+            <a class="@(Model.ViewMode == "month" ? "selected" : "")" asp-action="Planning" asp-route-viewMode="month">Mois</a>
+        </div>
+        <div class="calendar-controls">
+            <a class="icon-button" asp-action="Planning" asp-route-viewMode="@Model.ViewMode" asp-route-offset="@(Model.Offset - 1)" aria-label="Période précédente">←</a>
+            <a class="button button-outline" asp-action="Planning" asp-route-viewMode="@Model.ViewMode" asp-route-offset="0">Aujourd'hui</a>
+            <a class="icon-button" asp-action="Planning" asp-route-viewMode="@Model.ViewMode" asp-route-offset="@(Model.Offset + 1)" aria-label="Période suivante">→</a>
+        </div>
+    </div>
+
+    @if (Model.ViewMode == "week")
+    {
+        <div class="week-strip">
+            @foreach (var day in Model.Days)
+            {
+                <a class="week-day @(day.Date.Date == DateTime.Today ? "selected" : "")" asp-action="Planning" asp-route-viewMode="day" asp-route-offset="@((day.Date.Date - DateTime.Today).Days)"><span>@day.Date.ToString("ddd", culture).ToUpper(culture)</span><strong>@day.Date.ToString("dd")</strong><i></i></a>
+            }
+        </div>
+    }
+
+    @if (Model.ViewMode == "month")
+    {
+        <div class="month-grid">
+            @foreach (var day in Model.Days)
+            {
+                <a class="month-cell @(day.Date.Date == DateTime.Today ? "today" : "")" asp-action="Planning" asp-route-viewMode="day" asp-route-offset="@((day.Date.Date - DateTime.Today).Days)">
+                    <strong>@day.Date.ToString("dd")</strong>
+                    @foreach (var session in day.Sessions.Take(2))
+                    {
+                        <span>@session.StartsAtUtc.ToLocalTime().ToString("HH:mm") · @session.Title</span>
+                    }
+                    @if (day.Sessions.Count > 2) { <small>+@(day.Sessions.Count - 2) autres</small> }
+                </a>
+            }
+        </div>
+    }
+    else if (Model.Sessions.Count == 0)
+    {
+        <p class="empty-state">Aucune séance n'est planifiée pour cette période.</p>
+    }
+
+    @if (Model.ViewMode != "month")
+    {
+        <div class="calendar-list">
+            @foreach (var session in Model.Sessions)
+            {
+                <article class="calendar-entry">
+                    <div class="calendar-time"><strong>@session.StartsAtUtc.ToLocalTime().ToString("HH:mm")</strong><span>@session.DurationMinutes min</span></div>
+                    <div class="session-color"></div>
+                    <div class="calendar-entry-info"><span class="category-label">@session.Category</span><h3>@session.Title</h3><p>@session.StartsAtUtc.ToLocalTime().ToString("ddd d MMM", culture) <span>·</span> @session.Room <span>·</span> @session.Reservations.Count(item => item.Status != ReservationStatus.Cancelled) / @session.Capacity membres</p></div>
+                    <a class="button button-outline" asp-action="Attendance" asp-route-sessionId="@session.Id">Présences</a>
+                </article>
+            }
+        </div>
+    }
+</section>

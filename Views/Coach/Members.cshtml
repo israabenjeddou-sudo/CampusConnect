@@ -1,0 +1,14 @@
+﻿@model IReadOnlyList<User>
+@{
+    ViewData["Title"] = "Mes membres";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SUIVI SPORTIF</div><h1>Mes membres</h1><p>Uniquement les membres inscrits à vos séances.</p></div></div>
+<section class="panel"><div class="panel-heading panel-heading-spaced"><div><h2>@Model.Count membre(s)</h2><p>Les données financières et les commandes d'administration ne sont pas accessibles depuis l'espace coach.</p></div></div>
+    <div class="table-toolbar"><label class="search-box"><span>⌕</span><input type="search" data-table-search placeholder="Rechercher un membre..." /></label></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>MEMBRE</th><th>CONTACT</th><th>INSCRIT DEPUIS</th><th>STATUT</th></tr></thead><tbody>
+    @foreach (var member in Model)
+    {
+        <tr data-search="@($"{member.FirstName} {member.LastName} {member.Email}".ToLowerInvariant())"><td><div class="member-cell"><span class="avatar member-avatar">@member.FirstName[..1]@member.LastName[..1]</span><strong>@member.FirstName @member.LastName</strong></div></td><td><span class="contact-email">@member.Email</span><small class="contact-phone">@member.PhoneNumberDisplay</small></td><td>@member.CreatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy")</td><td><span class="member-status"><i></i>@(member.IsActive ? "Actif" : "Inactif")</span></td></tr>
+    }
+    </tbody></table><p class="empty-search" hidden>Aucun membre ne correspond à la recherche.</p></div>
+</section>

@@ -1,0 +1,21 @@
+﻿@model IReadOnlyList<MonthlyReportRow>
+@{
+    ViewData["Title"] = "Rapports";
+    var maxRevenue = Math.Max(1, Model.Max(row => row.Revenue));
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ANALYSE DE L'ACTIVITÉ</div><h1>Rapports</h1><p>Évolution mensuelle des recettes, nouveaux membres et réservations.</p></div></div>
+<section class="panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>Les six derniers mois</h2><p>Les recettes correspondent aux paiements réellement enregistrés · TND.</p></div><a class="button button-outline" asp-action="Payments">Historique paiements</a></div>
+    <div class="report-chart">
+        @foreach (var row in Model)
+        {
+            <div class="report-month"><div class="bar-value">@row.Revenue.ToString("N0")</div><div class="bar-track"><span style="height: @(Math.Max(2, (double)(row.Revenue / maxRevenue * 100)))%"></span></div><strong>@row.Month</strong><small>@row.NewMembers membres · @row.Reservations réservations</small></div>
+        }
+    </div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>MOIS</th><th>RECETTES</th><th>NOUVEAUX MEMBRES</th><th>RÉSERVATIONS</th></tr></thead><tbody>
+    @foreach (var row in Model)
+    {
+        <tr><td><strong>@row.Month</strong></td><td>@row.Revenue.ToString("N2") TND</td><td>@row.NewMembers</td><td>@row.Reservations</td></tr>
+    }
+    </tbody></table></div>
+</section>

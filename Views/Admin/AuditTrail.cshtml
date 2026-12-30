@@ -1,0 +1,24 @@
+﻿@model IReadOnlyList<AuditLog>
+@{
+    ViewData["Title"] = "Traçabilité des coachs";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> JOURNAL D'ACTIVITÉ</div><h1>Traçabilité des coachs</h1><p>Créations, modifications et changements de statut enregistrés avec leur auteur et leur identifiant de requête.</p></div></div>
+<section class="panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>@Model.Count événement(s) récent(s)</h2><p>Les 200 derniers événements sont affichés.</p></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>DATE (UTC)</th><th>AUTEUR</th><th>ÉVÉNEMENT</th><th>COACH</th><th>DÉTAILS</th><th>REQUÊTE</th></tr></thead><tbody>
+    @foreach (var entry in Model)
+    {
+        var eventLabel = entry.Action switch
+        {
+            "CoachCreated" => "Création",
+            "CoachUpdated" => "Modification",
+            "CoachDeactivated" => "Désactivation",
+            "CoachReactivated" => "Réactivation",
+            _ => entry.Action
+        };
+        <tr><td class="muted-cell">@entry.OccurredAtUtc.ToString("dd/MM/yyyy HH:mm:ss")</td><td>@entry.ActorDisplayName</td><td><strong>@eventLabel</strong></td><td><small class="contact-phone">@entry.EntityId</small></td><td>@entry.Details</td><td><small class="contact-phone">@entry.RequestId</small></td></tr>
+    }
+    </tbody></table>
+    @if (Model.Count == 0) { <p class="empty-state">Aucun événement coach n'a encore été enregistré.</p> }
+    </div>
+</section>

@@ -1,0 +1,16 @@
+﻿@model IReadOnlyList<Reservation>
+@{
+    ViewData["Title"] = "Réservations";
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MEMBRES · SÉANCES</div><h1>Réservations</h1><p>Suivez les inscriptions, annulations et présences.</p></div></div>
+<section class="panel">
+    <div class="panel-heading panel-heading-spaced"><div><h2>Historique des réservations</h2><p>@Model.Count ligne(s) récente(s)</p></div></div>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>SÉANCE</th><th>MEMBRE</th><th>COACH</th><th>DATE DE SÉANCE</th><th>RÉSERVÉE LE</th><th>STATUT</th></tr></thead><tbody>
+    @foreach (var reservation in Model)
+    {
+        <tr><td><strong>@reservation.Session.Title</strong><small class="contact-phone">@reservation.Session.Room</small></td><td>@reservation.Member.FirstName @reservation.Member.LastName</td><td>@reservation.Session.Coach.FirstName @reservation.Session.Coach.LastName</td><td>@reservation.Session.StartsAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@reservation.ReservedAtUtc.ToLocalTime().ToString("dd/MM/yyyy")</td><td><span class="status-pill @(reservation.Status == ReservationStatus.Reserved ? "status-confirmed" : "")">@reservation.Status</span></td></tr>
+    }
+    </tbody></table>
+    @if (Model.Count == 0) { <p class="empty-state">Aucune réservation pour le moment.</p> }
+    </div>
+</section>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1700" height="1200" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1700 1200" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1700" height="1200"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-1200)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="62" y="1138" style="font-family: Helvetica-Bold; font-size: 34px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,2276) scale(1,-1)">CampusConnect — Diagramme de cas d’utilisation</text>
+			<text x="62" y="1099" style="font-family: Helvetica; font-size: 17px;fill: rgb(37%,45%,52%); stroke:none;" transform="translate(0,2198) scale(1,-1)">Fonctions visibles selon le rôle et les règles métier principales</text>
+			<path d="M 62,1076 L 1638,1076 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 2;"/>
+			<rect x="315" y="90" width="1075" height="955" style="stroke: rgb(61%,69%,76%); stroke-linecap: butt; stroke-width: 2; fill: rgb(98%,99%,100%); fill-rule: evenodd;"/>
+			<text x="345" y="1010" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(9%,19%,30%); stroke:none;" transform="translate(0,2020) scale(1,-1)">Système : CampusConnect</text>
+			<ellipse cx="387.5" cy="888.0" rx="315.0" ry="74.0" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="448.97" y="894" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,1788) scale(1,-1)">S’inscrire / se connecter</text>
+			<ellipse cx="585.0" cy="733.0" rx="360.0" ry="74.0" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="676.467" y="739" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,1478) scale(1,-1)">Consulter les séances</text>
+			<ellipse cx="585.0" cy="573.0" rx="360.0" ry="74.0" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="657.945" y="579" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,1158) scale(1,-1)">Demander un abonnement</text>
+			<ellipse cx="585.0" cy="413.0" rx="360.0" ry="74.0" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="690.975" y="419" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,838) scale(1,-1)">Réserver / annuler</text>
+			<ellipse cx="570.0" cy="238.0" rx="390.0" ry="74.0" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="652.064" y="244" style="font-family: Helvetica; font-size: 16px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,488) scale(1,-1)">Profil, paiements et notifications</text>
+			<ellipse cx="985.0" cy="888.0" rx="360.0" ry="74.0" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1060.969" y="894" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,1788) scale(1,-1)">Gérer membres et coachs</text>
+			<ellipse cx="985.0" cy="708.0" rx="360.0" ry="74.0" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1066.459" y="714" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,1428) scale(1,-1)">Gérer forfaits et séances</text>
+			<ellipse cx="985.0" cy="528.0" rx="360.0" ry="74.0" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1068.961" y="534" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,1068) scale(1,-1)">Enregistrer un paiement</text>
+			<ellipse cx="985.0" cy="348.0" rx="360.0" ry="74.0" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1051.456" y="354" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,708) scale(1,-1)">Consulter rapports et alertes</text>
+			<ellipse cx="985.0" cy="183.0" rx="360.0" ry="74.0" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1051.447" y="189" style="font-family: Helvetica; font-size: 18px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,378) scale(1,-1)">Gérer planning et présences</text>
+			<ellipse cx="127.0" cy="918.0" rx="26.0" ry="26.0" style="stroke: rgb(37%,45%,52%); stroke-linecap: butt; stroke-width: 3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<path d="M 140,918 L 140,868 Z" style="stroke: rgb(37%,45%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 115,895 L 165,895 Z" style="stroke: rgb(37%,45%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 140,868 L 118,836 Z" style="stroke: rgb(37%,45%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 140,868 L 162,836 Z" style="stroke: rgb(37%,45%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="106.988" y="807" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(37%,45%,52%); stroke:none;" transform="translate(0,1614) scale(1,-1)">Visiteur</text>
+			<ellipse cx="127.0" cy="503.0" rx="26.0" ry="26.0" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<path d="M 140,503 L 140,453 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 115,480 L 165,480 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 140,453 L 118,421 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 140,453 L 162,421 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="105.494" y="392" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(14%,45%,65%); stroke:none;" transform="translate(0,784) scale(1,-1)">Membre</text>
+			<ellipse cx="1537.0" cy="893.0" rx="26.0" ry="26.0" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<path d="M 1550,893 L 1550,843 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 1525,870 L 1575,870 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 1550,843 L 1528,811 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 1550,843 L 1572,811 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="1485.992" y="782" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(84%,57%,15%); stroke:none;" transform="translate(0,1564) scale(1,-1)">Administrateur</text>
+			<ellipse cx="1537.0" cy="348.0" rx="26.0" ry="26.0" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<path d="M 1550,348 L 1550,298 Z" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 1525,325 L 1575,325 Z" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 1550,298 L 1528,266 Z" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 1550,298 L 1572,266 Z" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 3;"/>
+			<text x="1522.496" y="237" style="font-family: Helvetica-Bold; font-size: 18px;fill: rgb(7%,54%,54%); stroke:none;" transform="translate(0,474) scale(1,-1)">Coach</text>
+			<path d="M 140,835 L 270,835 Z" style="stroke: rgb(37%,45%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 270,835 L 270,925 Z" style="stroke: rgb(37%,45%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 270,925 L 388,925 Z" style="stroke: rgb(37%,45%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 140,420 L 270,420 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 270,420 L 270,770 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 270,770 L 585,770 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 140,420 L 250,420 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 250,420 L 250,610 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 250,610 L 585,610 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 140,420 L 230,420 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 230,420 L 230,450 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 230,450 L 585,450 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 140,420 L 215,420 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 215,420 L 215,275 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 215,275 L 570,275 Z" style="stroke: rgb(14%,45%,65%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1550,810 L 1470,810 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1470,810 L 1470,925 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1470,925 L 1345,925 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1550,810 L 1490,810 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1490,810 L 1490,745 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1490,745 L 1345,745 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1550,810 L 1510,810 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1510,810 L 1510,565 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1510,565 L 1345,565 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1550,810 L 1528,810 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1528,810 L 1528,385 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1528,385 L 1345,385 Z" style="stroke: rgb(84%,57%,15%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1550,265 L 1490,265 Z" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1490,265 L 1490,220 Z" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1490,220 L 1345,220 Z" style="stroke: rgb(7%,54%,54%); stroke-linecap: butt; stroke-width: 2;"/>
+			<rect x="360" y="114" width="1000" height="54" style="stroke: rgb(88%,76%,49%); stroke-linecap: butt; stroke-width: 1.4; fill: rgb(100%,97%,90%); fill-rule: evenodd;"/>
+			<text x="380" y="135" style="font-family: Helvetica; font-size: 16px;fill: rgb(14%,21%,27%); stroke:none;" transform="translate(0,270) scale(1,-1)">Réservation : abonnement actif, séance future non annulée et capacité disponible requis.</text>
+			<text x="62" y="40" style="font-family: Helvetica; font-size: 15px;fill: rgb(37%,45%,52%); stroke:none;" transform="translate(0,80) scale(1,-1)">Modèle établi à partir des contrôleurs, services et règles métier du projet.</text>
+		</g>
+	</g>
+</svg>

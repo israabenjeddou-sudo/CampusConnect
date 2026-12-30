@@ -1,0 +1,35 @@
+﻿@model MemberDashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+}
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> VOTRE ESPACE PERSONNEL</div><h1>Bonjour, @Model.Member.FirstName <span class="wave">✳</span></h1><p>Votre activité sportive et vos prochaines étapes.</p></div><a class="button button-dark" asp-action="Sessions"><span>＋</span> Réserver une séance</a></div>
+<section class="hero-banner"><div class="hero-copy"><span class="hero-kicker">VOTRE PROGRESSION COMMENCE ICI</span><h2>Un pas après<br />l'autre.</h2><p>Découvrez les séances à venir et prenez le temps de vous entraîner à votre rythme.</p><a class="button button-lime" asp-action="Subscriptions">Voir les abonnements <span>↗</span></a></div><div class="hero-side-note"><span class="pulse-dot"></span> ESPACE MEMBRE</div><div class="hero-bottom"><span>VOTRE OBJECTIF. VOTRE RYTHME.</span><span>GYMCONNECT</span></div></section>
+<section class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span>Mon abonnement</span><span class="stat-icon">◇</span></div><div class="stat-value stat-value-small">@(Model.CurrentSubscription?.Plan.Name ?? "Aucun")</div><div class="stat-change">@(Model.CurrentSubscription is null ? "Choisissez une formule" : $"Expire le {Model.CurrentSubscription.ExpiresAtUtc.ToLocalTime():dd/MM/yyyy}")</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Réservations à venir</span><span class="stat-icon">✓</span></div><div class="stat-value">@Model.UpcomingBookings</div><div class="stat-change"><a asp-action="Reservations">Voir mes réservations →</a></div></article>
+    <article class="stat-card"><div class="stat-top"><span>Total payé</span><span class="stat-icon">＄</span></div><div class="stat-value stat-value-small">@Model.TotalPaid.ToString("N2") TND</div><div class="stat-change"><a asp-action="Payments">Consulter l'historique →</a></div></article>
+    <article class="stat-card"><div class="stat-top"><span>Notifications non lues</span><span class="stat-icon">♧</span></div><div class="stat-value">@Model.RecentNotifications.Count(item => item.ReadAtUtc is null)</div><div class="stat-change"><a asp-action="Notifications">Lire mes notifications →</a></div></article>
+</section>
+@if (Model.CurrentSubscription is null)
+{
+    <div class="alert-error">Aucun abonnement actif. Choisissez une formule et faites valider le paiement par l'administration pour réserver les séances.</div>
+}
+<div class="dashboard-grid">
+    <section class="panel"><div class="panel-heading"><div><h2>Séances disponibles</h2><p>Les prochaines occasions de bouger</p></div><a class="text-link" asp-action="Sessions">Tout voir →</a></div>
+        @if (Model.UpcomingSessions.Count == 0) { <p class="empty-state">Aucune séance disponible pour le moment.</p> }
+        <div class="timeline">
+        @foreach (var session in Model.UpcomingSessions)
+        {
+            <article class="timeline-item"><time>@session.StartsAtUtc.ToLocalTime().ToString("HH:mm")</time><span class="timeline-marker"></span><div class="timeline-card"><div><span class="category-label">@session.Category</span><h3>@session.Title</h3><p>@session.StartsAtUtc.ToLocalTime().ToString("ddd d MMM", culture) <span>·</span> Coach @session.Coach.FirstName <span>·</span> @session.Room</p></div><a class="small-action" asp-action="Sessions">Détails</a></div></article>
+        }
+        </div>
+    </section>
+    <section class="panel"><div class="panel-heading"><div><h2>Dernières nouvelles</h2><p>Vos notifications récentes</p></div><a class="round-arrow" asp-action="Notifications" aria-label="Toutes les notifications">↗</a></div>
+        @if (Model.RecentNotifications.Count == 0) { <p class="empty-state">Aucune notification.</p> }
+        @foreach (var notification in Model.RecentNotifications)
+        {
+            <article class="activity-item"><span class="activity-dot @(notification.ReadAtUtc is null ? "" : "muted")"></span><div><strong>@notification.Title</strong><p>@notification.Message</p><time>@notification.CreatedAtUtc.ToLocalTime().ToString("dd/MM HH:mm")</time></div></article>
+        }
+    </section>
+</div>
